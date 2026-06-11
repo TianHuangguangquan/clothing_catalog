@@ -1,0 +1,59 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ prod_in_template.title }}</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <h1>{{ prod_in_template.title }}</h1>
+
+    <div class="product-card">
+        <p><strong>description:</strong> {{ prod_in_template.description }}</p >
+        <p><strong>price:</strong> {{ prod_in_template.price }}</p >
+        <p><strong>category:</strong> {{ prod_in_template.category }}</p >
+        <p><strong>stock quantity:</strong> {{ prod_in_template.stock }}</p >
+        <p><strong>rating:</strong> {{ prod_in_template.rating }}</p >
+
+        <p><strong>published:</strong> {{ prod_in_template.is_published }}</p >
+        <p><strong>available for purchase:</strong> {{ prod_in_template.is_available }}</p >
+
+        {% if prod_in_template.release_date %}
+            <p><strong>release date:</strong> {{ prod_in_template.release_date }}</p >
+        {% endif %}
+    </div>
+
+    {% if prod_in_template.specs %}
+        <div class="product-card">
+            <h2>clothing specifications</h2>
+            <p><strong>size:</strong> {{ prod_in_template.specs.size }}</p >
+            <p><strong>color:</strong> {{ prod_in_template.specs.color }}</p >
+            <p><strong>material:</strong> {{ prod_in_template.specs.material }}</p >
+            <p><strong>gender:</strong> {{ prod_in_template.specs.get_gender_display }}</p >
+            <p><strong>season:</strong> {{ prod_in_template.specs.get_season_display }}</p >
+        </div>
+    {% endif %}
+
+    <div class="product-card">
+        <h2>tags</h2>
+
+        {% for tag in prod_in_template.tags.all %}
+            <span>{{ tag.name }}</span>
+        {% empty %}
+            <p>no tags</p >
+        {% endfor %}
+    </div>
+
+    <p>
+        <a href="{% url 'index' %}">back to list</a >
+    </p >
+     
+    <p>
+        <a class="button" href="{% url 'delete_product' prod_in_template.pk %}">delete product</a >
+    </p>
+
+</body>
+</html>

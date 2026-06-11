@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Clothing Catalog</title>
+    <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+
+    <h1>Clothing Catalog</h1>
+
+    <p>
+        <a class="button" href="{% url 'add_product' %}">add product</a >
+    </p >
+
+    {% if products %}
+        {% for product in products %}
+            <div class="product-card">
+                <h2>
+                    <a href="{% url 'product_detail' product.pk %}">
+                        {{ product.title }}
+                    </a >
+                </h2>
+
+                <p>price: {{ product.price }}</p >
+                <p>category: {{ product.category }}</p >
+                <p>rating: {{ product.rating }}</p >
+                <p>in stock: {{ product.stock }}</p >
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>no products yet.</p >
+    {% endif %}
+
+</body>
+</html>
